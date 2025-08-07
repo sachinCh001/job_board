@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarkari Result - Government Jobs Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                SARKARI RESULT
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#jobs">Jobs</a></li>
+                    <li><a href="#results">Results</a></li>
+                    <li><a href="#admit-cards">Admit Card</a></li>
+                    <li><a href="#board-results">Board Result</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Government Jobs & Results Portal</h1>
+            <p>Your one-stop destination for all Sarkari Naukri updates, exam results, and admit cards. We provide authentic and timely information about government job opportunities across India.</p>
+            <div class="social-buttons">
+                <a href="#" class="social-btn telegram">
+                    <i class="fab fa-telegram-plane"></i> Join Telegram Channel
+                </a>
+                <a href="#" class="social-btn whatsapp">
+                    <i class="fab fa-whatsapp"></i> Join WhatsApp Channel
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Jobs Ticker Section -->
+    <section class="featured-jobs">
+        <div class="container">
+            <h2>Featured Government Jobs</h2>
+            <div class="ticker-container">
+                <div class="ticker-content" id="ticker">
+                    <!-- Jobs will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search for government jobs, results, admit cards...">
+                <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Latest Jobs Section -->
+            <div class="section" id="jobs">
+                <div class="section-header">
+                    <span>Latest Jobs</span>
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="section-content">
+                    <ul class="job-list" id="latestJobs">
+                        <!-- Jobs will be dynamically loaded here -->
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Latest Results Section -->
+            <div class="section" id="results">
+                <div class="section-header">
+                    <span>Latest Results</span>
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <div class="section-content">
+                    <ul class="job-list" id="latestResults">
+                        <!-- Results will be dynamically loaded here -->
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Admit Card Section -->
+            <div class="section" id="admit-cards">
+                <div class="section-header">
+                    <span>Admit Card</span>
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <div class="section-content">
+                    <ul class="job-list" id="admitCards">
+                        <!-- Admit cards will be dynamically loaded here -->
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Board Result Section -->
+            <div class="section" id="board-results">
+                <div class="section-header">
+                    <span>Board Result</span>
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="section-content">
+                    <ul class="job-list" id="boardResults">
+                        <!-- Board results will be dynamically loaded here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Subscribe for Job Alerts</h2>
+                <p>Get the latest government job notifications directly in your inbox</p>
+                <form id="newsletterForm">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>Sarkari Result is one of the leading job portals in India providing latest government job notifications, results, admit cards, and exam information. We are committed to helping job seekers find their dream government jobs.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#jobs">Latest Jobs</a></li>
+                        <li><a href="#admit-cards">Admit Cards</a></li>
+                        <li><a href="#results">Results</a></li>
+                        <li><a href="#board-results">Board Results</a></li>
+                        <li><a href="#">Syllabus</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Popular Exams</h3>
+                    <ul>
+                        <li><a href="#">SSC CGL</a></li>
+                        <li><a href="#">IBPS PO</a></li>
+                        <li><a href="#">UPSC Civil Services</a></li>
+                        <li><a href="#">RRB NTPC</a></li>
+                        <li><a href="#">CTET</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@sarkariresult.com</li>
+                        <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                        <li><i class="fas fa-map-marker-alt"></i> New Delhi, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; <span id="currentYear"></span> Sarkari Result. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <!-- AdSense Placeholder -->
+    <div class="ads-container">
+        <div class="ad-placeholder">
+            <p>Advertisement</p>
+            <div class="ad-box">300x250 Ad</div>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details - Sarkari Result</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .job-detail-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .job-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .job-title {
+            font-size: 28px;
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+        
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .job-meta-item {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            color: #555;
+        }
+        
+        .job-meta-item i {
+            margin-right: 8px;
+            color: #c62828;
+        }
+        
+        .job-section {
+            margin-bottom: 30px;
+        }
+        
+        .job-section h3 {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .job-section p, .job-section li {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .job-section ul {
+            padding-left: 20px;
+        }
+        
+        .important-dates {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .date-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .date-item:last-child {
+            border-bottom: none;
+        }
+        
+        .date-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .date-value {
+            color: #c62828;
+            font-weight: 500;
+        }
+        
+        .apply-btn {
+            display: inline-block;
+            background-color: #c62828;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .apply-btn:hover {
+            background-color: #b71c1c;
+        }
+        
+        .related-jobs {
+            margin-top: 40px;
+        }
+        
+        .related-jobs h3 {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .related-job-item {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .related-job-item:hover {
+            transform: translateY(-3px);
+        }
+        
+        .related-job-item h4 {
+            font-size: 18px;
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+        
+        .related-job-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #777;
+        }
+        
+        .share-buttons {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .share-buttons h3 {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .share-links {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .share-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .share-link:hover {
+            transform: translateY(-3px);
+        }
+        
+        .share-link.facebook {
+            background-color: #3b5998;
+        }
+        
+        .share-link.twitter {
+            background-color: #1da1f2;
+        }
+        
+        .share-link.whatsapp {
+            background-color: #25d366;
+        }
+        
+        .share-link.telegram {
+            background-color: #0088cc;
+        }
+        
+        @media (max-width: 768px) {
+            .job-meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .job-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                SARKARI RESULT
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#jobs">Jobs</a></li>
+                    <li><a href="../index.html#results">Results</a></li>
+                    <li><a href="../index.html#admit-cards">Admit Card</a></li>
+                    <li><a href="../index.html#board-results">Board Result</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Job Detail Content -->
+    <div class="container">
+        <div class="job-detail-container">
+            <div class="job-header">
+                <h1 class="job-title">UPSC Civil Services Examination 2024</h1>
+                <div class="job-meta">
+                    <div class="job-meta-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span>896 Posts</span>
+                    </div>
+                    <div class="job-meta-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Last Date: 21/02/2024</span>
+                    </div>
+                    <div class="job-meta-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Graduation</span>
+                    </div>
+                    <div class="job-meta-item">
+                        <i class="fas fa-user-clock"></i>
+                        <span>Age: 21-32 years</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="job-section">
+                <h3>Important Dates</h3>
+                <div class="important-dates">
+                    <div class="date-item">
+                        <span class="date-label">Notification Date</span>
+                        <span class="date-value">14/02/2024</span>
+                    </div>
+                    <div class="date-item">
+                        <span class="date-label">Application Start Date</span>
+                        <span class="date-value">14/02/2024</span>
+                    </div>
+                    <div class="date-item">
+                        <span class="date-label">Last Date to Apply</span>
+                        <span class="date-value">21/02/2024</span>
+                    </div>
+                    <div class="date-item">
+                        <span class="date-label">Preliminary Exam Date</span>
+                        <span class="date-value">26/05/2024</span>
+                    </div>
+                    <div class="date-item">
+                        <span class="date-label">Mains Exam Date</span>
+                        <span class="date-value">20/09/2024</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="job-section">
+                <h3>Application Fee</h3>
+                <ul>
+                    <li>General/OBC: Rs. 100/-</li>
+                    <li>SC/ST/PwBD: Rs. 0/- (Exempted)</li>
+                    <li>Female: Rs. 0/- (Exempted)</li>
+                </ul>
+            </div>
+            
+            <div class="job-section">
+                <h3>Age Limit</h3>
+                <ul>
+                    <li>Minimum Age: 21 years</li>
+                    <li>Maximum Age: 32 years</li>
+                    <li>Age relaxation is applicable as per rules</li>
+                </ul>
+            </div>
+            
+            <div class="job-section">
+                <h3>Vacancy Details</h3>
+                <ul>
+                    <li>Total Posts: 896</li>
+                    <li>IAS: 90</li>
+                    <li>IFS: 30</li>
+                    <li>IPS: 200</li>
+                    <li>Central Services Group A: 376</li>
+                    <li>Group B Services: 200</li>
+                </ul>
+            </div>
+            
+            <div class="job-section">
+                <h3>Eligibility Criteria</h3>
+                <p>Candidates must have a graduation degree from a recognized university. Final year students are also eligible to apply.</p>
+                <p>For certain posts, specific educational qualifications are required:</p>
+                <ul>
+                    <li>Indian Administrative Service: Bachelor's degree in any discipline</li>
+                    <li>Indian Foreign Service: Bachelor's degree in any discipline</li>
+                    <li>Indian Police Service: Bachelor's degree in any discipline</li>
+                    <li>For certain specialized posts, specific educational qualifications may be required</li>
+                </ul>
+            </div>
+            
+            <div class="job-section">
+                <h3>Selection Process</h3>
+                <p>The selection process consists of three stages:</p>
+                <ol>
+                    <li><strong>Preliminary Examination</strong> (Objective Type)</li>
+                    <li><strong>Main Examination</strong> (Written Examination)</li>
+                    <li><strong>Personality Test</strong> (Interview)</li>
+                </ol>
+            </div>
+            
+            <div class="job-section">
+                <h3>How to Apply</h3>
+                <ol>
+                    <li>Visit the official UPSC website: www.upsc.gov.in</li>
+                    <li>Click on the "Apply Online" link</li>
+                    <li>Fill in the application form with all the required details</li>
+                    <li>Upload the required documents and photograph</li>
+                    <li>Pay the application fee (if applicable)</li>
+                    <li>Submit the application form and take a printout for future reference</li>
+                </ol>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+            
+            <div class="share-buttons">
+                <h3>Share This Job</h3>
+                <div class="share-links">
+                    <a href="#" class="share-link facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="share-link twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="share-link whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="share-link telegram"><i class="fab fa-telegram-plane"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="related-jobs">
+            <h3>Related Jobs</h3>
+            <div class="related-job-item">
+                <h4>SSC CGL 2023</h4>
+                <div class="related-job-meta">
+                    <span>7500 Posts</span>
+                    <span>Last Date: 10/12/2023</span>
+                </div>
+            </div>
+            <div class="related-job-item">
+                <h4>IBPS PO 2023</h4>
+                <div class="related-job-meta">
+                    <span>4335 Posts</span>
+                    <span>Last Date: 10/11/2023</span>
+                </div>
+            </div>
+            <div class="related-job-item">
+                <h4>RRB Group D 2023</h4>
+                <div class="related-job-meta">
+                    <span>103769 Posts</span>
+                    <span>Last Date: 01/12/2023</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>Sarkari Result is one of the leading job portals in India providing latest government job notifications, results, admit cards, and exam information. We are committed to helping job seekers find their dream government jobs.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html#jobs">Latest Jobs</a></li>
+                        <li><a href="../index.html#admit-cards">Admit Cards</a></li>
+                        <li><a href="../index.html#results">Results</a></li>
+                        <li><a href="../index.html#board-results">Board Results</a></li>
+                        <li><a href="#">Syllabus</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Popular Exams</h3>
+                    <ul>
+                        <li><a href="#">SSC CGL</a></li>
+                        <li><a href="#">IBPS PO</a></li>
+                        <li><a href="#">UPSC Civil Services</a></li>
+                        <li><a href="#">RRB NTPC</a></li>
+                        <li><a href="#">CTET</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@sarkariresult.com</li>
+                        <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                        <li><i class="fas fa-map-marker-alt"></i> New Delhi, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; <span id="currentYear"></span> Sarkari Result. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

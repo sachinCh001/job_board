@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Sarkari Result</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-landmark"></i> Sarkari Result</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" onclick="showSection('jobs')"><i class="fas fa-briefcase"></i> Jobs</a></li>
+                <li><a href="#" onclick="showSection('results')"><i class="fas fa-clipboard-check"></i> Results</a></li>
+                <li><a href="#" onclick="showSection('admit-cards')"><i class="fas fa-id-card"></i> Admit Cards</a></li>
+                <li><a href="#" onclick="showSection('board-results')"><i class="fas fa-graduation-cap"></i> Board Results</a></li>
+                <li><a href="#" onclick="showSection('users')"><i class="fas fa-users"></i> Users</a></li>
+                <li><a href="#" onclick="showSection('analytics')"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+                <li><a href="#" onclick="showSection('ads')"><i class="fas fa-ad"></i> Ad Management</a></li>
+                <li><a href="#" onclick="showSection('settings')"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <span>Admin User</span>
+                    <img src="https://picsum.photos/seed/admin/40/40.jpg" alt="Admin">
+                </div>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>1,245</h3>
+                        <p>Total Jobs</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>45,782</h3>
+                        <p>Page Views</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>12,456</h3>
+                        <p>Registered Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>$1,240</h3>
+                        <p>Revenue</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Jobs Section -->
+            <div class="content-section" id="jobs-section">
+                <div class="section-header">
+                    <h2>Manage Jobs</h2>
+                    <button class="btn btn-primary" onclick="openAddJobModal()">
+                        <i class="fas fa-plus"></i> Add New Job
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Job Title</th>
+                                <th>Posts</th>
+                                <th>Last Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobs-table-body">
+                            <!-- Jobs will be dynamically loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div class="content-section" id="results-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Manage Results</h2>
+                    <button class="btn btn-primary" onclick="openAddResultModal()">
+                        <i class="fas fa-plus"></i> Add New Result
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Result Title</th>
+                                <th>Exam</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-table-body">
+                            <!-- Results will be dynamically loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Admit Cards Section -->
+            <div class="content-section" id="admit-cards-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Manage Admit Cards</h2>
+                    <button class="btn btn-primary" onclick="openAddAdmitCardModal()">
+                        <i class="fas fa-plus"></i> Add New Admit Card
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Admit Card Title</th>
+                                <th>Exam</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admit-cards-table-body">
+                            <!-- Admit cards will be dynamically loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Board Results Section -->
+            <div class="content-section" id="board-results-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Manage Board Results</h2>
+                    <button class="btn btn-primary" onclick="openAddBoardResultModal()">
+                        <i class="fas fa-plus"></i> Add New Board Result
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Result Title</th>
+                                <th>Board</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="board-results-table-body">
+                            <!-- Board results will be dynamically loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Users Section -->
+            <div class="content-section" id="users-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Manage Users</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Registered Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Users will be dynamically loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Analytics Section -->
+            <div class="content-section" id="analytics-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Analytics</h2>
+                </div>
+                <div class="analytics-container">
+                    <div class="analytics-card">
+                        <h3>Page Views</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Page Views Chart</p>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>User Growth</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-bar"></i>
+                            <p>User Growth Chart</p>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Revenue</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>Revenue Chart</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ads Section -->
+            <div class="content-section" id="ads-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Ad Management</h2>
+                    <button class="btn btn-primary" onclick="openAddAdModal()">
+                        <i class="fas fa-plus"></i> Add New Ad
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ad Title</th>
+                                <th>Type</th>
+                                <th>Position</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ads-table-body">
+                            <!-- Ads will be dynamically loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Settings Section -->
+            <div class="content-section" id="settings-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3>General Settings</h3>
+                        <form id="general-settings-form">
+                            <div class="form-group">
+                                <label for="site-title">Site Title</label>
+                                <input type="text" id="site-title" value="Sarkari Result">
+                            </div>
+                            <div class="form-group">
+                                <label for="site-description">Site Description</label>
+                                <textarea id="site-description">Your one-stop destination for all Sarkari Naukri updates, exam results, and admit cards.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-email">Admin Email</label>
+                                <input type="email" id="admin-email" value="admin@sarkariresult.com">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Settings</button>
+                        </form>
+                    </div>
+                    <div class="settings-card">
+                        <h3>SEO Settings</h3>
+                        <form id="seo-settings-form">
+                            <div class="form-group">
+                                <label for="meta-title">Meta Title</label>
+                                <input type="text" id="meta-title" value="Sarkari Result - Government Jobs Portal">
+                            </div>
+                            <div class="form-group">
+                                <label for="meta-description">Meta Description</label>
+                                <textarea id="meta-description">Sarkari Result provides latest government job notifications, results, admit cards, and exam information.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="meta-keywords">Meta Keywords</label>
+                                <input type="text" id="meta-keywords" value="sarkari result, government jobs, latest jobs, exam results, admit cards">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Settings</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add/Edit Job Modal -->
+    <div class="modal" id="jobModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="jobModalTitle">Add New Job</h2>
+                <button class="close-btn" onclick="closeJobModal()">&times;</button>
+            </div>
+            <form id="jobForm">
+                <div class="form-group">
+                    <label for="jobTitle">Job Title</label>
+                    <input type="text" id="jobTitle" name="jobTitle" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="posts">Number of Posts</label>
+                        <input type="text" id="posts" name="posts" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastDate">Last Date</label>
+                        <input type="text" id="lastDate" name="lastDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="eligibility">Eligibility Criteria</label>
+                    <textarea id="eligibility" name="eligibility" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ageLimit">Age Limit</label>
+                        <input type="text" id="ageLimit" name="ageLimit">
+                    </div>
+                    <div class="form-group">
+                        <label for="applicationFee">Application Fee</label>
+                        <input type="text" id="applicationFee" name="applicationFee">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Important Dates</label>
+                    <div id="importantDates">
+                        <div class="date-fields">
+                            <input type="text" placeholder="Label" name="dateLabel[]">
+                            <input type="text" placeholder="Date" name="dateValue[]">
+                        </div>
+                    </div>
+                    <button type="button" class="add-date-btn" onclick="addDateField()">+ Add Date</button>
+                </div>
+                <div class="form-group">
+                    <label for="howToApply">How to Apply</label>
+                    <textarea id="howToApply" name="howToApply" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="officialLink">Official Link</label>
+                    <input type="text" id="officialLink" name="officialLink">
+                </div>
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" name="status">
+                        <option value="active">Active</option>
+                        <option value="pending">Pending</option>
+                        <option value="expired">Expired</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Job</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notificationMessage"></span>
+    </div>
+    
+    <script src="../js/admin.js"></script>
+</body>
+</html>
